@@ -14,45 +14,45 @@
       "excerpt": "Teaches the board your USB gamepad: press each button when asked, and the layout is saved on the SD card for other FRANK firmware.",
       "summary": "Teaches the board your USB gamepad: press each button when asked, and the layout is saved on the SD card for other FRANK firmware.",
       "highlights": [
-        "Any USB HID pad, or Xbox 360 / One / original Xbox over XInput.",
-        "Walks you through the 12 SNES-style buttons.",
-        "Writes gamepad_VID_PID.txt to the SD card."
+        "Most USB gamepads, and the Xbox, Xbox 360 and Xbox One ones.",
+        "Twelve buttons, one after another, shown on the screen.",
+        "Several gamepads in one go."
       ]
     },
     "ru": {
       "excerpt": "Знакомит плату с вашим USB-геймпадом: нажимайте кнопки по подсказке, раскладка сохранится на SD-карте для остальных прошивок FRANK.",
       "summary": "Знакомит плату с вашим USB-геймпадом: нажимайте кнопки по подсказке, раскладка сохранится на SD-карте для остальных прошивок FRANK.",
       "highlights": [
-        "Любой USB HID геймпад или Xbox 360 / One / первый Xbox по XInput.",
-        "Проводит по всем 12 кнопкам в стиле SNES.",
-        "Записывает gamepad_VID_PID.txt на SD-карту."
+        "Большинство USB-геймпадов, а также геймпады Xbox, Xbox 360 и Xbox One.",
+        "Двенадцать кнопок по очереди, с подсказкой на экране.",
+        "Можно настроить несколько геймпадов подряд."
       ]
     },
     "uk": {
       "excerpt": "Знайомить плату з вашим USB-геймпадом: натискайте кнопки за підказкою, розкладка збережеться на SD-картці для інших прошивок FRANK.",
       "summary": "Знайомить плату з вашим USB-геймпадом: натискайте кнопки за підказкою, розкладка збережеться на SD-картці для інших прошивок FRANK.",
       "highlights": [
-        "Будь-який USB HID геймпад або Xbox 360 / One / перший Xbox через XInput.",
-        "Проводить по всіх 12 кнопках у стилі SNES.",
-        "Записує gamepad_VID_PID.txt на SD-картку."
+        "Більшість USB-геймпадів, а також геймпади Xbox, Xbox 360 і Xbox One.",
+        "Дванадцять кнопок по черзі, з підказкою на екрані.",
+        "Можна налаштувати кілька геймпадів поспіль."
       ]
     },
     "be": {
       "excerpt": "Знаёміць плату з вашым USB-геймпадам: націскайце кнопкі па падказцы, раскладка захаваецца на SD-картцы для іншых прашывак FRANK.",
       "summary": "Знаёміць плату з вашым USB-геймпадам: націскайце кнопкі па падказцы, раскладка захаваецца на SD-картцы для іншых прашывак FRANK.",
       "highlights": [
-        "Любы USB HID геймпад або Xbox 360 / One / першы Xbox праз XInput.",
-        "Праводзіць па ўсіх 12 кнопках у стылі SNES.",
-        "Запісвае gamepad_VID_PID.txt на SD-картку."
+        "Большасць USB-геймпадаў, а таксама геймпады Xbox, Xbox 360 і Xbox One.",
+        "Дванаццаць кнопак па чарзе, з падказкай на экране.",
+        "Можна наладзіць некалькі геймпадаў запар."
       ]
     },
     "de": {
       "excerpt": "Macht die Platine mit deinem USB-Gamepad bekannt: Tasten drücken, wie angezeigt, und die Belegung landet für andere FRANK-Firmware auf der SD-Karte.",
       "summary": "Macht die Platine mit deinem USB-Gamepad bekannt: Tasten drücken, wie angezeigt, und die Belegung landet für andere FRANK-Firmware auf der SD-Karte.",
       "highlights": [
-        "Jedes USB-HID-Pad oder Xbox 360 / One / Ur-Xbox über XInput.",
-        "Führt durch alle 12 SNES-artigen Tasten.",
-        "Schreibt gamepad_VID_PID.txt auf die SD-Karte."
+        "Die meisten USB-Gamepads und die von Xbox, Xbox 360 und Xbox One.",
+        "Zwölf Tasten nacheinander, mit Anzeige auf dem Bildschirm.",
+        "Mehrere Gamepads hintereinander."
       ]
     }
   },
