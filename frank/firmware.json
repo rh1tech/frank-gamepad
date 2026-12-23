@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rh1tech/frank-firmware/main/schema/firmware.schema.json",
+  "schema": 1,
+  "slug": "frank-gamepad",
+  "name": "frank-gamepad",
+  "category": "os",
+  "authors": [
+    "Mikhail Matveev"
+  ],
+  "psram": "none",
+  "audio": [],
+  "text": {
+    "en": {
+      "excerpt": "Teaches the board your USB gamepad: press each button when asked, and the layout is saved on the SD card for other FRANK firmware.",
+      "summary": "Teaches the board your USB gamepad: press each button when asked, and the layout is saved on the SD card for other FRANK firmware.",
+      "highlights": [
+        "Any USB HID pad, or Xbox 360 / One / original Xbox over XInput.",
+        "Walks you through the 12 SNES-style buttons.",
+        "Writes gamepad_VID_PID.txt to the SD card."
+      ]
+    },
+    "ru": {
+      "excerpt": "Знакомит плату с вашим USB-геймпадом: нажимайте кнопки по подсказке, раскладка сохранится на SD-карте для остальных прошивок FRANK.",
+      "summary": "Знакомит плату с вашим USB-геймпадом: нажимайте кнопки по подсказке, раскладка сохранится на SD-карте для остальных прошивок FRANK.",
+      "highlights": [
+        "Любой USB HID геймпад или Xbox 360 / One / первый Xbox по XInput.",
+        "Проводит по всем 12 кнопкам в стиле SNES.",
+        "Записывает gamepad_VID_PID.txt на SD-карту."
+      ]
+    },
+    "uk": {
+      "excerpt": "Знайомить плату з вашим USB-геймпадом: натискайте кнопки за підказкою, розкладка збережеться на SD-картці для інших прошивок FRANK.",
+      "summary": "Знайомить плату з вашим USB-геймпадом: натискайте кнопки за підказкою, розкладка збережеться на SD-картці для інших прошивок FRANK.",
+      "highlights": [
+        "Будь-який USB HID геймпад або Xbox 360 / One / перший Xbox через XInput.",
+        "Проводить по всіх 12 кнопках у стилі SNES.",
+        "Записує gamepad_VID_PID.txt на SD-картку."
+      ]
+    },
+    "be": {
+      "excerpt": "Знаёміць плату з вашым USB-геймпадам: націскайце кнопкі па падказцы, раскладка захаваецца на SD-картцы для іншых прашывак FRANK.",
+      "summary": "Знаёміць плату з вашым USB-геймпадам: націскайце кнопкі па падказцы, раскладка захаваецца на SD-картцы для іншых прашывак FRANK.",
+      "highlights": [
+        "Любы USB HID геймпад або Xbox 360 / One / першы Xbox праз XInput.",
+        "Праводзіць па ўсіх 12 кнопках у стылі SNES.",
+        "Запісвае gamepad_VID_PID.txt на SD-картку."
+      ]
+    },
+    "de": {
+      "excerpt": "Macht die Platine mit deinem USB-Gamepad bekannt: Tasten drücken, wie angezeigt, und die Belegung landet für andere FRANK-Firmware auf der SD-Karte.",
+      "summary": "Macht die Platine mit deinem USB-Gamepad bekannt: Tasten drücken, wie angezeigt, und die Belegung landet für andere FRANK-Firmware auf der SD-Karte.",
+      "highlights": [
+        "Jedes USB-HID-Pad oder Xbox 360 / One / Ur-Xbox über XInput.",
+        "Führt durch alle 12 SNES-artigen Tasten.",
+        "Schreibt gamepad_VID_PID.txt auf die SD-Karte."
+      ]
+    }
+  },
+  "screenshots": [
+    "screens/bench1.png"
+  ],
+  "entries": [
+    {
+      "id": "gamepad",
+      "title": "Gamepad Tester",
+      "description": "A USB gamepad mapping tool for HID and XInput pads: press each button as asked and it writes gamepad_VID_PID.txt to the SD card.",
+      "controls": "USB HID or XInput gamepad on the USB port; follow the on-screen prompts.",
+      "cover": "cover.png",
+      "coverCredit": {
+        "source": "[File:Nintendo-Entertainment-System-NES-Controller-FL.png](https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Controller-FL.png)",
+        "author": "Evan-Amos, modified by Gunnar.offel",
+        "licence": "Public domain",
+        "notes": "mkcover cutout (PNG alpha)"
+      }
+    }
+  ],
+  "files": [
+    {
+      "match": "*",
+      "boards": [
+        "M2"
+      ]
+    }
+  ]
+}
