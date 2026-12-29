@@ -258,9 +258,10 @@ bool xinputh_init(void)
     return true;
 }
 
-bool xinputh_open(uint8_t rhport, uint8_t dev_addr, tusb_desc_interface_t const *desc_itf, uint16_t max_len)
+/* TinyUSB 0.21: the bytes of the descriptor taken, 0: not ours */
+uint16_t xinputh_open(uint8_t rhport, uint8_t dev_addr, tusb_desc_interface_t const *desc_itf, uint16_t max_len)
 {
-    TU_VERIFY(dev_addr <= CFG_TUH_DEVICE_MAX);
+    TU_VERIFY(dev_addr <= CFG_TUH_DEVICE_MAX, 0);
 
     xinput_type_t type = XINPUT_UNKNOWN;
     if (desc_itf->bNumEndpoints < 2)
@@ -281,7 +282,7 @@ bool xinputh_open(uint8_t rhport, uint8_t dev_addr, tusb_desc_interface_t const 
     if (type == XINPUT_UNKNOWN)
     {
         TU_LOG2("XINPUT: Not a valid interface\n");
-        return false;
+        return 0;
        
     }
 
@@ -307,8 +308,8 @@ bool xinputh_open(uint8_t rhport, uint8_t dev_addr, tusb_desc_interface_t const 
             continue;
         }
         tusb_desc_endpoint_t const *desc_ep = (tusb_desc_endpoint_t const *)p_desc;
-        TU_ASSERT(TUSB_DESC_ENDPOINT == desc_ep->bDescriptorType);
-        TU_ASSERT(tuh_edpt_open(dev_addr, desc_ep));
+        TU_ASSERT(TUSB_DESC_ENDPOINT == desc_ep->bDescriptorType, 0);
+        TU_ASSERT(tuh_edpt_open(dev_addr, desc_ep), 0);
         if (tu_edpt_dir(desc_ep->bEndpointAddress) == TUSB_DIR_OUT)
         {
             xid_itf->ep_out = desc_ep->bEndpointAddress;
@@ -325,7 +326,7 @@ bool xinputh_open(uint8_t rhport, uint8_t dev_addr, tusb_desc_interface_t const 
     }
 
     xinput_dev->inst_count++;
-    return true;
+    return (uint16_t)pos;
 }
 
 bool xinputh_set_config(uint8_t dev_addr, uint8_t itf_num)
