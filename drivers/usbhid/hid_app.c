@@ -9,7 +9,8 @@
  */
 
 #include "tusb.h"
-extern void hcd_rp2040_in_listen(void);   /* drivers/tinyusb */
+#include "pico/time.h"
+extern bool hcd_rp2040_in_toggle(uint8_t dev_addr, uint8_t ep_addr);   /* drivers/tinyusb */
 #include "usbhid.h"
 #include "xinput_host.h"
 #include <stdio.h>
@@ -35,6 +36,8 @@ static char g_serial[USBHID_MAX_STRING_LEN] = {0};
 static uint8_t g_report[USBHID_MAX_REPORT_LEN];
 static volatile uint16_t g_report_len = 0;
 static volatile uint32_t g_report_seq = 0;
+static uint32_t g_mount_ms;   /* when the pad was mounted, */
+static uint16_t g_toggles;    /* data toggles tried while it was silent */
 
 //--------------------------------------------------------------------
 // XInput class driver registration.
@@ -97,6 +100,8 @@ void tuh_hid_mount_cb(uint8_t dev_addr, uint8_t instance, uint8_t const *desc_re
 
     tuh_hid_receive_report(dev_addr, instance);
     printf("[usbhid]   armed\n");
+    g_mount_ms = to_ms_since_boot(get_absolute_time());
+    g_toggles = 0;
 }
 
 void tuh_hid_umount_cb(uint8_t dev_addr, uint8_t instance) {
@@ -254,7 +259,13 @@ void usbhid_init(void) {
 
 void usbhid_task(void) {
     tuh_task();
-    hcd_rp2040_in_listen();   /* a device muted by a lost ACK is heard again */
+    /* a pad that has sent nothing since it was mounted: asked again on the other
+     * data toggle every 500 ms (one that starts on DATA1 is never heard else) */
+    if (g_connected && g_source == USBHID_SOURCE_HID && !g_report_seq && g_toggles < 65535 &&
+        to_ms_since_boot(get_absolute_time()) - g_mount_ms >= 500u * (1u + g_toggles)) {
+        hcd_rp2040_in_toggle(g_dev_addr, tuh_hid_ep_in(g_dev_addr, g_instance));
+        g_toggles++;
+    }
 }
 
 int usbhid_gamepad_connected(void) {
